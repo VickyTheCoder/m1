@@ -1,111 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPA AuthTemplate</title>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GV - Demo</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
-<body class="bg-blue-50 h-screen flex flex-col">
-  <!-- NAVBAR -->
-  <div class="w-full bg-blue-600 shadow p-4 text-white flex justify-between items-center">
-    <div class="text-xl font-semibold">eCom</div>
-    <div id="profileIcon" class="w-10 h-10 rounded-full bg-blue-300 flex items-center justify-center cursor-pointer">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.804M12 12a4 4 0 100-8 4 4 0 000 8z" />
-      </svg>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <div class="flex justify-between items-center h-16">
+            <div class="text-xl font-bold">MyLogo</div>
+
+            <!-- Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-lg">
+
+                <a href="#" class="hover:text-blue-600">Home</a>
+                <a href="#" class="hover:text-blue-600">Sweet</a>
+                <a href="#" class="hover:text-blue-600">Savouries</a>
+                <a href="#" class="hover:text-blue-600">Bakery</a>
+
+                <!-- Search -->
+                <input id="searchBox" type="text" 
+                       placeholder="Search..."
+                       class="border rounded-lg px-3 py-1 focus:ring-2 focus:ring-blue-400"/>
+
+                <!-- Account -->
+                <button id="accountBtn">
+                    <svg class="w-7 h-7 text-gray-700 hover:text-blue-600" fill="none"
+                         stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M5.121 17.804A8 8 0 1112 20a8.001 8.001 0 01-6.879-3.196z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="menuBtn" class="md:hidden">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
     </div>
-  </div>
 
-  <!-- MAIN CONTAINER -->
-  <div class="flex-grow flex items-center justify-center p-4">
-    <!-- LOGIN PAGE -->
-    <div id="loginPage" class="w-full max-w-sm bg-white p-6 rounded-xl shadow hidden border border-blue-200">
-      <h2 class="text-2xl font-bold mb-4 text-center">Login</h2>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+         class="hidden flex flex-col md:hidden bg-white px-4 pb-3 space-y-3 text-lg">
 
-      <input id="loginEmail" type="email" placeholder="Email" class="w-full p-3 mb-3 border rounded"/>
+        <a href="#" class="block w-full">Home</a>
+        <a href="#" class="block w-full">Sweet</a>
+        <a href="#" class="block w-full">Savouries</a>
+        <a href="#" class="block w-full">Bakery</a>
 
-      <input id="loginPassword" type="password" placeholder="Password" class="w-full p-3 mb-3 border rounded"/>
+        <input id="searchBoxMobile" type="text" placeholder="Search..."
+               class="border rounded-lg px-3 py-2"/>
 
-      <button id="loginBtn" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 mb-3">Login</button>
-
-      <p class="text-center text-sm">Don't have an account? <span id="goSignup" class="text-blue-600 cursor-pointer">Sign up</span></p>
+        <button id="accountBtnMobile">
+            <svg class="w-7 h-7 text-gray-700 hover:text-blue-600" fill="none"
+                 stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M5.121 17.804A8 8 0 1112 20a8.001 8.001 0 01-6.879-3.196z"/>
+            </svg>
+        </button>
     </div>
+</nav>
+<section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
 
-    <!-- SIGNUP PAGE -->
-    <div id="signupPage" class="w-full max-w-sm bg-white p-6 rounded-xl shadow hidden border border-blue-200">
-      <h2 class="text-2xl font-bold mb-4 text-center text-blue-700">Sign Up</h2>
+        <!-- Left Text -->
+        <div>
+            <h1 class="text-2xl md:text-3xl font-semibold mb-3 leading-snug">
+                Since 1978 – The Taste of Tradition, Crafted Fresh for Every Home.<br>
+            </h1>
 
-      <input id="signupName" type="text" placeholder="Full Name" class="w-full p-3 mb-3 border rounded"/>
+            <p class="text-base md:text-lg text-gray-700 mb-6">
+                Authentic sweets, savouries, and bakery delights made with heritage recipes and pure ingredients.
+            </p>
 
-      <input id="signupMobile" type="text" placeholder="Mobile Number" class="w-full p-3 mb-3 border rounded"/>
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-4">
+                <button class="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg hover:bg-blue-700">
+                    Shop Now
+                </button>
 
-      <input id="signupEmail" type="email" placeholder="Email(Login Id)" class="w-full p-3 mb-3 border rounded"/>
+                <!-- <button class="bg-white border border-gray-300 px-6 py-3 rounded-lg text-lg hover:bg-gray-100">
+                    View Products
+                </button> -->
+            </div>
+        </div>
 
-      <input id="signupPassword" type="password" placeholder="Password" class="w-full p-3 mb-3 border rounded"/>
+        <!-- Right Image -->
+        <div class="flex justify-center">
+            <img src="https://via.placeholder.com/500x350" 
+                 alt="Hero Image"
+                 class="rounded-xl shadow-lg w-full md:w-auto">
+        </div>
 
-      <button id="signupBtn" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 mb-3">Sign Up</button>
-
-      <p class="text-center text-sm">Already have an account? <span id="goLogin" class="text-blue-600 cursor-pointer">Login</span></p>
     </div>
+</section>
 
-    <!-- HOME PAGE (DEFAULT) -->
-    <div id="homePage" class="text-center">
-      <h1 class="text-3xl font-bold">Welcome to the SPA</h1>
-      <p class="text-gray-600 mt-2">Click the profile icon to login or sign up</p>
+<!-- OUR LEGACY (USP SECTION) -->
+<section id="our-legacy" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+            Our Legacy
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- USP 1 -->
+            <div class="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-md transition">
+                <h3 class="text-xl font-semibold mb-2">
+                    Authentic Family Recipes Since 1978
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Passed down through generations, keeping the original taste alive.
+                </p>
+            </div>
+
+            <!-- USP 2 -->
+            <div class="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-md transition">
+                <h3 class="text-xl font-semibold mb-2">
+                    Freshly Made Every Day
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Sweets, kaaram, and bakery items prepared with utmost care and hygiene.
+                </p>
+            </div>
+
+            <!-- USP 3 -->
+            <div class="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-md transition">
+                <h3 class="text-xl font-semibold mb-2">
+                    Premium & Pure Ingredients
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                    No shortcuts — only the finest ingredients for genuine flavour.
+                </p>
+            </div>
+
+        </div>
     </div>
-  </div>
+</section>
+<!-- CATEGORIES SECTION -->
+<section id="categories" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
 
-  <script>
-    // Show Login Page
-    $('#profileIcon').click(function () {
-      $('#homePage').hide();
-      $('#signupPage').hide();
-      $('#loginPage').fadeIn();
+        <!-- Heading -->
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+            Explore Our Categories
+        </h2>
+
+        <!-- Description -->
+        <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 text-lg">
+            Discover our wide range of sweets, savouries, baked goodies, and custom gift combos — crafted to make every moment special.
+        </p>
+
+        <!-- Categories Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+            <!-- Category 1 -->
+            <div class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-md transition cursor-pointer">
+                <div class="text-2xl font-semibold mb-3">Sweets</div>
+                <p class="text-gray-600">Traditional & premium sweets freshly made every day.</p>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-md transition cursor-pointer">
+                <div class="text-2xl font-semibold mb-3">Savouries</div>
+                <p class="text-gray-600">Crispy kaaram varieties inspired by classic recipes.</p>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-md transition cursor-pointer">
+                <div class="text-2xl font-semibold mb-3">Bakery</div>
+                <p class="text-gray-600">Freshly baked biscuits, breads, and snacks.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Heading -->
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+            Our Best Picks for You
+        </h2>
+
+        <!-- Subline -->
+        <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 text-lg">
+            From iconic classics to new arrivals, here are the favourites our customers love the most.
+        </p>
+
+        <!-- Product Collections Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+            <!-- Card 1 -->
+            <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-md transition cursor-pointer">
+                <h3 class="text-2xl font-semibold mb-3">New Arrivals</h3>
+                <p class="text-gray-600">
+                    Fresh flavours just added to the shelves.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-md transition cursor-pointer">
+                <h3 class="text-2xl font-semibold mb-3">Best Sellers</h3>
+                <p class="text-gray-600">
+                    Our most loved sweets and savouries.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-md transition cursor-pointer">
+                <h3 class="text-2xl font-semibold mb-3">Offers</h3>
+                <p class="text-gray-600">
+                    Special deals you can’t miss.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT / JOURNEY SECTION -->
+<section id="about" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Heading -->
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">
+            Our Journey – A Legacy of Taste Since 1978
+        </h2>
+
+        <!-- Content -->
+        <div class="max-w-4xl mx-auto text-gray-700 text-lg leading-relaxed space-y-6">
+
+            <p>
+                Gajendhra Vilas began with a humble dream to carry forward our family’s heritage
+                of crafting authentic sweets, traditional kaaram, and fresh bakery items that feel like home.
+            </p>
+
+            <p>
+                What started in 1978 as a small shop built on honesty, quality, and passion has today grown into
+                a trusted brand loved across generations. Every product we make still follows the same principles we began with:
+                pure ingredients, traditional methods, and uncompromised taste.
+            </p>
+
+            <p>
+                From festive sweets to everyday snacks, we create flavours that connect with memories. For us,
+                food is not just about taste — it’s about emotion, celebration, and home.
+            </p>
+
+            <p>
+                Gajendhra Vilas continues this legacy, bringing you the same warmth and authenticity,
+                freshly made every single day.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ============================= -->
+<!-- AUTH SECTION (SPA PAGE)       -->
+<!-- ============================= -->
+<section id="authSection"
+         class="hidden max-w-4xl mx-auto mt-10 p-6 bg-white shadow rounded-xl">
+
+    <h2 class="text-2xl font-bold mb-4">Authentication</h2>
+
+    <div class="p-6 rounded-lg bg-yellow-100 border border-yellow-300 text-lg">
+        🚧 <strong>Under Construction</strong>  
+        <br>This section will contain Login / Signup UI soon.
+    </div>
+</section>
+
+
+<script>
+    // Mobile toggle
+    $("#menuBtn").click(function () {
+        $("#mobileMenu").slideToggle();
     });
 
-    // Switch to Signup
-    $('#goSignup').click(function () {
-      $('#loginPage').hide();
-      $('#signupPage').fadeIn();
+    // Search on Enter
+    $("#searchBox, #searchBoxMobile").keypress(function (e) {
+        if (e.which === 13) {
+            let q = $(this).val().trim();
+            if (q !== "") alert("Search: " + q);
+        }
     });
 
-    // Switch to Login
-    $('#goLogin').click(function () {
-      $('#signupPage').hide();
-      $('#loginPage').fadeIn();
+    // SPA: open auth section
+    $("#accountBtn, #accountBtnMobile").click(function () {
+        $("html, body").animate({ scrollTop: $("#authSection").offset().top - 50 }, 400);
+        $("#authSection").fadeIn();
     });
+</script>
 
-    // Simple Login Simulation
-    $('#loginBtn').click(function () {
-      let email = $('#loginEmail').val();
-      let pass = $('#loginPassword').val();
-
-      if (!email || !pass) {
-        alert('Enter email & password');
-        return;
-      }
-
-      alert('Logged in (dummy)');
-      $('#loginPage').hide();
-      $('#homePage').fadeIn();
-    });
-
-    // Simple Signup Simulation
-    $('#signupBtn').click(function () {
-      let email = $('#signupEmail').val();
-      let pass = $('#signupPassword').val();
-
-      if (!email || !pass) {
-        alert('Fill all details');
-        return;
-      }
-
-      alert('Signed up (dummy)');
-      $('#signupPage').hide();
-      $('#loginPage').fadeIn();
-    });
-  </script>
 </body>
 </html>
